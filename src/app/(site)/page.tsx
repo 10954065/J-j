@@ -45,7 +45,7 @@ export default async function HomePage() {
       {/* Introduction — asymmetric architectural composition */}
       <section className="container-x grid gap-14 py-24 md:grid-cols-12 md:gap-8 md:py-40">
         <div className="md:col-span-5 md:pt-24">
-          <SectionHeading eyebrow={intro.eyebrow} title={intro.title ?? ""} body={intro.body} />
+          <SectionHeading fill eyebrow={intro.eyebrow} title={intro.title ?? ""} body={intro.body} />
           <Reveal delay={0.2} className="mt-10">
             <ArrowLink href="/residence">Inside the residence</ArrowLink>
           </Reveal>

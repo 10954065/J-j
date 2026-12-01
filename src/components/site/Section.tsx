@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MaskedLines, Reveal } from "@/components/motion/Reveal";
+import { ScrollFill } from "@/components/motion/ScrollFill";
 
-/** Editorial section heading: eyebrow, masked serif title and optional lede. */
+/** Editorial section heading: eyebrow, serif title (masked reveal or scroll fill) and optional lede. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -10,6 +11,7 @@ export function SectionHeading({
   tone = "light",
   className = "",
   as: Tag = "h2",
+  fill = false,
 }: {
   eyebrow?: string;
   title: string;
@@ -17,13 +19,15 @@ export function SectionHeading({
   tone?: "light" | "dark";
   className?: string;
   as?: "h1" | "h2";
+  /** Words darken as the heading scrolls up the page, instead of the masked line reveal. */
+  fill?: boolean;
 }) {
   const lines = title.split(/(?<=[,.])\s+/).filter(Boolean);
   return (
     <div className={className}>
       {eyebrow && <p className={`eyebrow ${tone === "dark" ? "text-ochre" : "text-ochre-deep"}`}>{eyebrow}</p>}
       <Tag className="mt-5 font-display text-headline">
-        <MaskedLines lines={lines} />
+        {fill ? <ScrollFill text={title} tone={tone} /> : <MaskedLines lines={lines} />}
       </Tag>
       {body && (
         <Reveal delay={0.15}>
