@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Jay Jordans design tokens — drawn from the property itself:
+ * night slate facades, ochre-flecked stone cladding, Aburi hill-green and marble ivory.
+ */
+@theme {
+  --color-ink: #141715;
+  --color-slate: #2b302d;
+  --color-graphite: #474c48;
+  --color-muted: #5c605b;
+  --color-stone: #d6cfc1;
+  --color-sand: #e9e3d6;
+  --color-ivory: #f5f1e8;
+  --color-paper: #fbf9f4;
+  --color-ochre: #c08a43;
+  --color-ochre-deep: #87581b;
+  --color-forest: #1d2a21;
+  --color-moss: #3d4b38;
+  --color-danger: #a3332a;
+  --color-success: #2f6b3f;
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 1.6rem + 6.2vw, 8.5rem);
+  --text-display--line-height: 0.92;
+  --text-headline: clamp(2.25rem, 1.5rem + 3.2vw, 4.75rem);
+  --text-headline--line-height: 1;
+  --text-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-title--line-height: 1.08;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ochre);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ochre);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .container-x {
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+  .prose-jj {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-graphite);
+  }
+  .prose-jj h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin: 2.5rem 0 1rem;
+  }
+  .prose-jj p,
+  .prose-jj ul {
+    margin: 0 0 1.1rem;
+  }
+  .prose-jj ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-jj strong {
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

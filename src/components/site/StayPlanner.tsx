@@ -1,0 +1,86 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useState } from "react";
+import { track } from "@/lib/track";
+
+type Props = { maxGuests: number; tone?: "dark" | "light"; compact?: boolean };
+
+function isoToday(offset = 0): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Dates + party size → the reservation flow. Availability is checked authoritatively there. */
+export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props) {
+  const router = useRouter();
+  const id = useId();
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState(2);
+  const [error, setError] = useState<string | null>(null);
+  // The visitor's "today" is only known in the browser; never read the clock during prerender.
+  const [today, setToday] = useState<{ min: string; minOut: string }>();
+  useEffect(() => setToday({ min: isoToday(), minOut: isoToday(1) }), []);
+
+  const dark = tone === "dark";
+  const field = `w-full bg-transparent text-[0.95rem] outline-none ${dark ? "[color-scheme:dark]" : "[color-scheme:light]"}`;
+  const cell = `flex min-w-0 flex-1 flex-col gap-1 px-5 py-3.5 ${dark ? "border-ivory/15" : "border-ink/10"}`;
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (checkIn && checkOut && checkOut <= checkIn) {
+      setError("Check-out must be after check-in.");
+      return;
+    }
+    setError(null);
+    const params = new URLSearchParams({ adults: String(guests) });
+    if (checkIn) params.set("checkIn", checkIn);
+    if (checkOut) params.set("checkOut", checkOut);
+    track("booking_search", { guests, hasDates: Boolean(checkIn && checkOut) });
+    router.push(`/reserve?${params.toString()}`);
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      aria-label="Check availability"
+      className={`flex w-full flex-col overflow-hidden rounded-2xl md:flex-row md:items-stretch md:rounded-full ${
+        dark ? "bg-ink/55 text-ivory ring-1 ring-ivory/20 backdrop-blur-xl" : "bg-paper text-ink ring-1 ring-ink/10"
+      }`}
+    >
+      <label htmlFor={`${id}-in`} className={`${cell} border-b md:border-b-0 md:border-r`}>
+        <span className="eyebrow opacity-70">Arrive</span>
+        <input id={`${id}-in`} type="date" min={today?.min} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className={field} />
+      </label>
+      <label htmlFor={`${id}-out`} className={`${cell} border-b md:border-b-0 md:border-r`}>
+        <span className="eyebrow opacity-70">Depart</span>
+        <input id={`${id}-out`} type="date" min={checkIn || today?.minOut} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className={field} />
+      </label>
+      <label htmlFor={`${id}-guests`} className={`${cell} ${compact ? "" : "md:max-w-48"}`}>
+        <span className="eyebrow opacity-70">Guests</span>
+        <select id={`${id}-guests`} value={guests} onChange={(e) => setGuests(Number(e.target.value))} className={`${field} appearance-none`}>
+          {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
+            <option key={n} value={n} className="text-ink">
+              {n} {n === 1 ? "guest" : "guests"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="p-2">
+        <button
+          type="submit"
+          className="h-full min-h-12 w-full rounded-xl bg-ochre px-7 text-sm font-semibold tracking-wide text-ink transition-colors duration-300 hover:bg-ivory md:rounded-full"
+        >
+          Check availability
+        </button>
+      </div>
+      {error && (
+        <p role="alert" className="px-5 pb-3 text-sm text-ochre md:hidden">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}
