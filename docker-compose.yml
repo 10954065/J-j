@@ -1,0 +1,16 @@
+# Local development database only. Production uses a managed Postgres (see docs/DEPLOYMENT.md).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jj
+      POSTGRES_PASSWORD: jj_local_dev
+      POSTGRES_DB: jayjordans
+    ports:
+      - "5433:5432"
+    volumes:
+      - jj_pgdata:/var/lib/postgresql/data
+      - ./scripts/docker-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  jj_pgdata:
