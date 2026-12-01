@@ -29,7 +29,9 @@ export function HorizontalStrip({ media, heading }: Props) {
         <div className={reduce ? "py-24" : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden"}>
           <div className="container-x mb-12">{heading}</div>
           {reduce ? (
-            <div className="flex gap-6 overflow-x-auto px-[max(1rem,4vw)] pb-4">{frames}</div>
+            <div className="flex gap-6 overflow-x-auto px-[max(1rem,4vw)] pb-4" role="region" aria-label="Photographs" tabIndex={0}>
+              {frames}
+            </div>
           ) : (
             <motion.div className="flex items-end gap-6 pl-[max(1rem,4vw)]" style={{ x }}>
               {frames}
@@ -39,7 +41,12 @@ export function HorizontalStrip({ media, heading }: Props) {
       </section>
       <section className="bg-ink py-20 text-ivory md:hidden">
         <div className="container-x mb-10">{heading}</div>
-        <div className="flex snap-x snap-mandatory items-end gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none]">
+        <div
+          className="flex snap-x snap-mandatory items-end gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none]"
+          role="region"
+          aria-label="Photographs — swipe or use arrow keys to scroll"
+          tabIndex={0}
+        >
           {media.map((m, i) => (
             <figure key={m.id} className={`relative shrink-0 snap-center overflow-hidden ${i % 3 === 1 ? "aspect-[3/4] w-[68vw]" : "aspect-[4/3] w-[84vw]"}`}>
               <Image src={m.url} alt={m.alt} fill sizes="84vw" className="object-cover" />

@@ -110,6 +110,18 @@ export function StayCalendar({ availability, checkIn, checkOut, onChange }: Prop
         endMonth={availability ? fromIso(availability.latestCheckIn) : undefined}
         weekStartsOn={1}
         showOutsideDays={false}
+        labels={{
+          // Lead with the visible number so voice-control users can say "click 14".
+          labelDayButton: (date, modifiers) =>
+            [
+              `${date.getDate()} ${new Intl.DateTimeFormat("en-GB", { weekday: "long", month: "long", year: "numeric" }).format(date)}`,
+              modifiers.today ? "today" : "",
+              modifiers.selected ? "selected" : "",
+              unavailable.has(toIso(date)) ? "unavailable" : modifiers.disabled ? "not selectable" : "",
+            ]
+              .filter(Boolean)
+              .join(", "),
+        }}
         modifiers={{ booked: (d: Date) => unavailable.has(toIso(d)) }}
         modifiersClassNames={{ booked: "jj-booked" }}
         footer={

@@ -15,6 +15,10 @@ const FUNNEL = [
   ["contact_submit", "Contact enquiries"],
 ] as const;
 
+function daysAgo(days: number): Date {
+  return new Date(Date.now() - days * 86_400_000);
+}
+
 function lastMonths(n: number): string[] {
   const now = new Date();
   return Array.from({ length: n }, (_, i) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)).toISOString().slice(0, 7)).reverse();
@@ -25,7 +29,7 @@ export default async function ReportsPage() {
   const months = lastMonths(12);
   const since = `${months[0]}-01`;
   const sinceDate = new Date(`${since}T00:00:00Z`);
-  const funnelSince = new Date(Date.now() - 30 * 86_400_000);
+  const funnelSince = daysAgo(30);
 
   const [nights, revenue, created, sources, funnel] = await Promise.all([
     db

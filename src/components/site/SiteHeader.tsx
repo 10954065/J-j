@@ -58,8 +58,9 @@ export function SiteHeader() {
       } ${tone}`}
     >
       <div className="container-x relative z-10 flex h-18 items-center justify-between gap-6 md:h-20">
-        <Link href="/" aria-label="Jay Jordans Apartments — home" onClick={() => setOpen(false)}>
+        <Link href="/" onClick={() => setOpen(false)}>
           <Wordmark />
+          <span className="sr-only"> Apartments — home</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">

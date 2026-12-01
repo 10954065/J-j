@@ -10,8 +10,8 @@ function HeaderShell() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-paper/90 text-ink shadow-[0_1px_0_rgba(20,23,21,0.08)] backdrop-blur-md">
       <div className="container-x flex h-18 items-center justify-between md:h-20">
-        <Link href="/" aria-label="Jay Jordans Apartments — home">
-          <Wordmark />
+        <Link href="/">
+          <Wordmark /><span className="sr-only"> Apartments — home</span>
         </Link>
       </div>
     </header>

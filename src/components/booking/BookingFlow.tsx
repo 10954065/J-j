@@ -37,15 +37,17 @@ export function BookingFlow({ options, initial, paymentMode, depositPercent, onl
   const [step, setStep] = useState(0);
   const [optionSlug, setOptionSlug] = useState(initial.optionSlug && options.some((o) => o.slug === initial.optionSlug) ? initial.optionSlug : options[0]?.slug);
   const option = options.find((o) => o.slug === optionSlug) ?? options[0];
-  const [availability, setAvailability] = useState<AvailabilityData | null>(null);
-  const [availabilityError, setAvailabilityError] = useState<string | null>(null);
+  // Results are stored with the input they belong to; anything stale is ignored during render.
+  const [availabilityState, setAvailabilityState] = useState<{ slug: string; data: AvailabilityData | null; error: string | null } | null>(null);
+  const availability = availabilityState?.slug === optionSlug ? availabilityState.data : null;
+  const availabilityError = availabilityState?.slug === optionSlug ? availabilityState.error : null;
   const [checkIn, setCheckIn] = useState<string | null>(initial.checkIn ?? null);
   const [checkOut, setCheckOut] = useState<string | null>(initial.checkOut ?? null);
   const [adults, setAdults] = useState(Math.min(Math.max(initial.adults ?? 2, 1), option?.maxGuests ?? 12));
   const [children, setChildren] = useState(initial.children ?? 0);
   const [promoInput, setPromoInput] = useState("");
   const [promoCode, setPromoCode] = useState<string | null>(null);
-  const [quote, setQuote] = useState<QuoteState>({ status: "idle" });
+  const [quoteState, setQuoteState] = useState<{ key: string; value: QuoteState } | null>(null);
   const [guest, setGuest] = useState({ firstName: "", lastName: "", email: "", phone: "", country: "", marketingConsent: false });
   const [arrivalTime, setArrivalTime] = useState("");
   const [specialRequests, setSpecialRequests] = useState("");
@@ -63,33 +65,31 @@ export function BookingFlow({ options, initial, paymentMode, depositPercent, onl
   useEffect(() => {
     if (!optionSlug) return;
     const controller = new AbortController();
-    setAvailability(null);
-    setAvailabilityError(null);
     fetch(`/api/availability?option=${encodeURIComponent(optionSlug)}`, { signal: controller.signal })
       .then(async (r) => {
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? "Unable to load availability");
         return r.json() as Promise<AvailabilityData>;
       })
       .then((data) => {
-        setAvailability(data);
+        setAvailabilityState({ slug: optionSlug, data, error: null });
         // Drop pre-filled dates that are no longer valid.
         setCheckIn((ci) => (ci && (ci < data.earliestCheckIn || data.unavailable.includes(ci)) ? null : ci));
       })
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setAvailabilityError(e instanceof Error ? e.message : "Unable to load availability");
+        if (!controller.signal.aborted) setAvailabilityState({ slug: optionSlug, data: null, error: e instanceof Error ? e.message : "Unable to load availability" });
       });
     return () => controller.abort();
   }, [optionSlug]);
 
   // Authoritative availability + price for the chosen stay.
+  const quoteKey = optionSlug && checkIn && checkOut ? JSON.stringify([optionSlug, checkIn, checkOut, adults, children, promoCode]) : null;
+  const quote: QuoteState = !quoteKey ? { status: "idle" } : quoteState?.key === quoteKey ? quoteState.value : { status: "loading" };
+
   useEffect(() => {
-    if (!optionSlug || !checkIn || !checkOut) {
-      setQuote({ status: "idle" });
-      return;
-    }
+    if (!quoteKey) return;
     const controller = new AbortController();
+    const setQuote = (value: QuoteState) => setQuoteState({ key: quoteKey, value });
     const timer = setTimeout(() => {
-      setQuote({ status: "loading" });
       fetch("/api/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -110,7 +110,7 @@ export function BookingFlow({ options, initial, paymentMode, depositPercent, onl
       clearTimeout(timer);
       controller.abort();
     };
-  }, [optionSlug, checkIn, checkOut, adults, children, promoCode]);
+  }, [quoteKey, optionSlug, checkIn, checkOut, adults, children, promoCode]);
 
   useEffect(() => {
     heading.current?.focus();

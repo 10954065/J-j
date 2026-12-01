@@ -27,10 +27,29 @@ npm run dev
 
 ```bash
 npm test            # unit + integration (real Postgres, incl. concurrent double-booking tests)
-npm run test:e2e    # Playwright browser tests
+npm run test:e2e    # Playwright: desktop + mobile, booking flow, admin, permissions, axe accessibility
+npm run typecheck && npm run lint
 ```
+
+## What's included
+
+- **Public site** — cinematic homepage, residence overview and detail, experiences, gallery with
+  lightbox, location with map, contact, FAQ, policies; LodgingBusiness/FAQ structured data, sitemap.
+- **Direct booking** — live availability calendar, transparent pricing, promotion codes, reservation
+  requests or Paystack payment, guest booking pages, transactional email, WhatsApp hand-off.
+- **Administration** — dashboard, reservations, calendar & blocks, pricing, settings, content,
+  media, guests (with erasure), enquiries, Airbnb iCal sync, reports, team roles, audit log.
 
 ## Documentation
 
-- [Property information register](docs/PROPERTY_INFORMATION.md) — verified facts, open questions
-- More guides are added in `docs/` as each release lands.
+| Guide | For |
+|---|---|
+| [Launch checklist & outstanding decisions](docs/LAUNCH_CHECKLIST.md) | Everyone — start here |
+| [Property information register](docs/PROPERTY_INFORMATION.md) | Verified facts and open questions |
+| [Client asset requests & video brief](docs/CLIENT_ASSETS.md) | The client |
+| [Admin guide](docs/ADMIN_GUIDE.md) | Property staff |
+| [Payment setup (Paystack)](docs/PAYMENT_SETUP.md) | Client + developer |
+| [Airbnb calendar sync](docs/AIRBNB_SYNC.md) | Property staff |
+| [Installation & deployment](docs/DEPLOYMENT.md) | Developers |
+| [Architecture](docs/ARCHITECTURE.md) | Developers |
+| [Security & privacy](docs/SECURITY.md) | Developers + client |

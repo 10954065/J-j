@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { track } from "@/lib/track";
 
 type Props = { maxGuests: number; tone?: "dark" | "light"; compact?: boolean };
+
+const subscribeNever = () => () => undefined;
 
 function isoToday(offset = 0): string {
   const d = new Date();
@@ -21,8 +23,9 @@ export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props
   const [guests, setGuests] = useState(2);
   const [error, setError] = useState<string | null>(null);
   // The visitor's "today" is only known in the browser; never read the clock during prerender.
-  const [today, setToday] = useState<{ min: string; minOut: string }>();
-  useEffect(() => setToday({ min: isoToday(), minOut: isoToday(1) }), []);
+  const min = useSyncExternalStore(subscribeNever, () => isoToday(), () => undefined);
+  const minOut = useSyncExternalStore(subscribeNever, () => isoToday(1), () => undefined);
+  const today = min && minOut ? { min, minOut } : undefined;
 
   const dark = tone === "dark";
   const field = `w-full bg-transparent text-[0.95rem] outline-none ${dark ? "[color-scheme:dark]" : "[color-scheme:light]"}`;
