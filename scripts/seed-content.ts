@@ -156,6 +156,10 @@ export const SITE_CONTENT: Record<string, Record<string, string>> = {
     title: "Finding us in Aburi",
     body: "Jay Jordans sits in the hills of Aburi in Ghana's Eastern Region. For guest privacy and security, the exact address and directions are sent with your booking confirmation.",
   },
+  "location.nearby": {
+    title: "Nearby",
+    body: "",
+  },
   "contact.intro": {
     title: "Speak with our team",
     body: "Questions about a stay, a group booking or an extended visit? Send us a note and we will reply personally.",
