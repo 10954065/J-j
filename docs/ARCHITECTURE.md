@@ -102,9 +102,14 @@ staff set the agreed price. The full breakdown is snapshotted onto the reservati
 
 Public pages are prerendered with `'use cache'` data tagged `site` (hourly lifetime). Every admin edit
 that affects public content calls `updateTag("site")`, so changes appear immediately. Availability,
-quotes, bookings and admin are always request-time. The hero entrance runs in CSS (not JavaScript) so
-the headline and copy paint before hydration — measured LCP on throttled mobile dropped from 5.8 s to
-2.1 s when this was introduced.
+quotes, bookings and admin are always request-time. The hero is server-rendered and its entrance runs
+in CSS (not JavaScript), so the headline and copy paint before hydration. In the editorial design the
+framed hero photograph is the largest element: it is preloaded at high priority and sized per
+viewport (29 KB on phones). Lab LCP on throttled mobile is 3.1 s; measure again on the live CDN.
+
+The visual system lives in `globals.css` tokens and a few house classes (`.btn`, `.eyebrow`,
+`.numeral`, `.rule`) plus the editorial components in `src/components/site/Section.tsx`
+(`Eyebrow`, `SectionHeading`, `PageIntro`, `ArrowLink`).
 
 ## Reuse for future Sunleon projects
 
