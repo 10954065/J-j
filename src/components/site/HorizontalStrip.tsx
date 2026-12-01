@@ -25,8 +25,8 @@ export function HorizontalStrip({ media, heading }: Props) {
 
   return (
     <>
-      <section ref={ref} className="relative hidden bg-ink text-ivory md:block" style={{ height: reduce ? "auto" : `${100 + media.length * 22}vh` }}>
-        <div className={reduce ? "py-24" : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden"}>
+      <section ref={ref} className="relative hidden bg-sand text-ink md:block" style={{ height: reduce ? "auto" : `${100 + media.length * 22}vh` }}>
+        <div className={reduce ? "py-24" : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-24"}>
           <div className="container-x mb-12">{heading}</div>
           {reduce ? (
             <div className="flex gap-6 overflow-x-auto px-[max(1rem,4vw)] pb-4" role="region" aria-label="Photographs" tabIndex={0}>
@@ -39,7 +39,7 @@ export function HorizontalStrip({ media, heading }: Props) {
           )}
         </div>
       </section>
-      <section className="bg-ink py-20 text-ivory md:hidden">
+      <section className="bg-sand py-20 text-ink md:hidden">
         <div className="container-x mb-10">{heading}</div>
         <div
           className="flex snap-x snap-mandatory items-end gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none]"

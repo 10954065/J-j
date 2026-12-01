@@ -12,12 +12,13 @@ type Props = {
   body?: string;
   maxGuests: number;
   whatsappNumber: string | null;
+  /** Chapter numeral when the card closes a numbered sequence of sections. */
+  numeral?: string;
 };
 
-const pill = "inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors duration-300";
 
 /** Closing invitation: a frosted-glass reservation card over the night photograph. */
-export function ReserveInvite({ image, title, body, maxGuests, whatsappNumber }: Props) {
+export function ReserveInvite({ image, title, body, maxGuests, whatsappNumber, numeral }: Props) {
   const whatsapp = whatsappLink(whatsappNumber, stayEnquiryMessage());
 
   return (
@@ -28,9 +29,9 @@ export function ReserveInvite({ image, title, body, maxGuests, whatsappNumber }:
       </div>
 
       <div className="container-x py-24 md:py-40">
-        <Reveal className="max-w-3xl">
-          <div className="rounded-[1.75rem] bg-ink/35 p-6 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] ring-1 ring-ivory/15 backdrop-blur-xl backdrop-saturate-150 md:p-10">
-            <SectionHeading tone="dark" title={title} body={body} />
+        <Reveal className="max-w-4xl">
+          <div className="bg-ink/35 p-6 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] ring-1 ring-ivory/20 backdrop-blur-xl backdrop-saturate-150 md:p-12">
+            <SectionHeading tone="dark" numeral={numeral} eyebrow="Reservations" title={title} body={body} />
             <div className="mt-8 md:mt-10">
               <StayPlanner maxGuests={maxGuests} compact />
             </div>
@@ -38,11 +39,11 @@ export function ReserveInvite({ image, title, body, maxGuests, whatsappNumber }:
               <p className="text-sm text-ivory/80">Prefer to talk it through first?</p>
               <div className="flex flex-wrap gap-3">
                 {whatsapp && (
-                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${pill} bg-ivory text-ink hover:bg-ochre`}>
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ivory min-h-11 px-5">
                     WhatsApp us
                   </a>
                 )}
-                <Link href="/contact" className={`${pill} ring-1 ring-ivory/30 hover:bg-ivory/10`}>
+                <Link href="/contact" className="btn min-h-11 px-5 ring-1 ring-ivory/35 hover:bg-ivory/10">
                   Send an enquiry
                 </Link>
               </div>

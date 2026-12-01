@@ -24,7 +24,7 @@
   --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3.4rem, 1.6rem + 7.4vw, 10rem);
+  --text-display: clamp(3.2rem, 1.4rem + 6.4vw, 8.75rem);
   --text-display--line-height: 0.9;
   --text-headline: clamp(2.6rem, 1.6rem + 3.9vw, 5.6rem);
   --text-headline--line-height: 1;
