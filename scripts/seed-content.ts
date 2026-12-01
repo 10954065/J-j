@@ -93,6 +93,17 @@ export const KNOWN_ALTS: Record<string, { alt: string; category: string; feature
   "exterior-5.jpg": { alt: "Front of the house with manicured lawn, stone-clad walls and the Aburi hills beyond", category: "exterior", featured: true },
   "pool-3.jpg": { alt: "Swimming pool framed by palms under a bright sky", category: "pool", featured: true },
   "bedroom-4-1.jpg": { alt: "Bedroom with a double bed, white wardrobe and blue curtains", category: "bedrooms" },
+  // The listing's photo tour files these under "bedroom 6–8", but none of them shows a bedroom.
+  "bedroom-6-1.jpg": { alt: "The poolside pavilion and blue-lit pool at night, seen from above", category: "pool" },
+  "bedroom-6-2.jpg": { alt: "The pool from above, with the J&J monogram set into the tiles", category: "pool" },
+  "bedroom-6-3.jpg": { alt: "Pool and Jacuzzi from above, with the J&J monogram set into the tiles", category: "pool" },
+  "bedroom-6-4.jpg": { alt: "The house and grounds lit at night, seen from above", category: "exterior" },
+  "bedroom-6-5.jpg": { alt: "Hallway with a marble floor, panelled white walls and framed artwork", category: "living" },
+  "bedroom-6-6.jpg": { alt: "The poolside pavilion above a stone-clad wall and lawn, by day", category: "pool" },
+  "bedroom-6-7.jpg": { alt: "Covered entrance with a hanging egg chair, planters and the main staircase", category: "exterior" },
+  "bedroom-6-8.jpg": { alt: "Covered outdoor lounge with wicker seating and a bar counter, overlooking the hills", category: "exterior" },
+  "bedroom-7-1.jpg": { alt: "Hallway with a marble floor and giraffe artwork, the laundry area beyond", category: "living" },
+  "bedroom-8-1.jpg": { alt: "The house lit at night from above, with the pool, palms and lawn", category: "exterior" },
 };
 
 export function categoryForFile(file: string): string | null {
