@@ -8,8 +8,8 @@ import Link from "next/link";
 /** Static stand-in shown for a moment on request-time routes while the interactive header streams in. */
 function HeaderShell() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-paper/90 text-ink shadow-[0_1px_0_rgba(20,23,21,0.08)] backdrop-blur-md">
-      <div className="container-x flex h-18 items-center justify-between md:h-20">
+    <header className="fixed inset-x-0 top-0 z-50 bg-paper/95 text-ink backdrop-blur-md">
+      <div className="container-x flex h-20 items-center justify-center md:h-24">
         <Link href="/">
           <Wordmark /><span className="sr-only"> Apartments — home</span>
         </Link>

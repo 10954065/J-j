@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
 /*
- * Jay Jordans design tokens — drawn from the property itself:
- * night slate facades, ochre-flecked stone cladding, Aburi hill-green and marble ivory.
+ * Jay Jordans design tokens — quiet luxury, drawn from the property itself:
+ * marble ivory and stone, espresso slate, and a muted bronze taken from the stone cladding.
+ * Every text pairing below is checked for WCAG AA contrast (bronze `ochre` is for dark grounds only).
  */
 @theme {
-  --color-ink: #141715;
-  --color-slate: #2b302d;
-  --color-graphite: #474c48;
-  --color-muted: #5c605b;
-  --color-stone: #d6cfc1;
-  --color-sand: #e9e3d6;
-  --color-ivory: #f5f1e8;
-  --color-paper: #fbf9f4;
-  --color-ochre: #c08a43;
-  --color-ochre-deep: #87581b;
-  --color-forest: #1d2a21;
-  --color-moss: #3d4b38;
+  --color-ink: #1c1a17;
+  --color-slate: #2e2b27;
+  --color-graphite: #4a4640;
+  --color-muted: #6b655c;
+  --color-stone: #ddd5c8;
+  --color-sand: #efe9df;
+  --color-ivory: #f6f2ea;
+  --color-paper: #faf8f3;
+  --color-ochre: #b8935e;
+  --color-ochre-deep: #7a5a2e;
+  --color-forest: #2a2f27;
+  --color-moss: #4a5244;
   --color-danger: #a3332a;
   --color-success: #2f6b3f;
 
-  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3rem, 1.6rem + 6.2vw, 8.5rem);
-  --text-display--line-height: 0.92;
-  --text-headline: clamp(2.25rem, 1.5rem + 3.2vw, 4.75rem);
+  --text-display: clamp(3.4rem, 1.6rem + 7.4vw, 10rem);
+  --text-display--line-height: 0.9;
+  --text-headline: clamp(2.6rem, 1.6rem + 3.9vw, 5.6rem);
   --text-headline--line-height: 1;
-  --text-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
-  --text-title--line-height: 1.08;
+  --text-title: clamp(2rem, 1.55rem + 1.6vw, 3.1rem);
+  --text-title--line-height: 1.05;
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
@@ -58,6 +59,11 @@
   h3 {
     text-wrap: balance;
   }
+  /* Cormorant reads as luxurious in its light cuts; weight utilities (font-medium…) still override. */
+  .font-display {
+    font-weight: 300;
+    letter-spacing: -0.012em;
+  }
   p {
     text-wrap: pretty;
   }
@@ -66,10 +72,60 @@
 @layer components {
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
+  }
+  /* Roman chapter numeral set before an eyebrow: "II." */
+  .numeral {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  /* Square, tracked-caps buttons — the house style for every call to action. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding-inline: 2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: background-color 0.4s var(--ease-cinematic), color 0.4s var(--ease-cinematic), box-shadow 0.4s var(--ease-cinematic);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .btn-ink:hover {
+    background: var(--color-slate);
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .btn-line:hover {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  .btn-ivory {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  .btn-ivory:hover {
+    background: var(--color-ochre);
+  }
+  /* Hairline rule used to divide editorial sections. */
+  .rule {
+    height: 1px;
+    background: color-mix(in oklab, currentColor 16%, transparent);
   }
   .container-x {
     width: 100%;
@@ -84,7 +140,8 @@
   }
   .prose-jj h2 {
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-weight: 400;
+    font-size: 2.4rem;
     line-height: 1.1;
     color: var(--color-ink);
     margin: 2.5rem 0 1rem;

@@ -49,8 +49,8 @@ export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props
     <form
       onSubmit={submit}
       aria-label="Check availability"
-      className={`flex w-full flex-col overflow-hidden rounded-2xl md:flex-row md:items-stretch md:rounded-full ${
-        dark ? "bg-ink/55 text-ivory ring-1 ring-ivory/20 backdrop-blur-xl" : "bg-paper text-ink ring-1 ring-ink/10"
+      className={`flex w-full flex-col overflow-hidden md:flex-row md:items-stretch ${
+        dark ? "bg-ink/45 text-ivory ring-1 ring-ivory/25 backdrop-blur-xl" : "bg-paper text-ink ring-1 ring-ink/15"
       }`}
     >
       <label htmlFor={`${id}-in`} className={`${cell} border-b md:border-b-0 md:border-r`}>
@@ -72,15 +72,12 @@ export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props
         </select>
       </label>
       <div className="p-2">
-        <button
-          type="submit"
-          className="h-full min-h-12 w-full rounded-xl bg-ochre px-7 text-sm font-semibold tracking-wide text-ink transition-colors duration-300 hover:bg-ivory md:rounded-full"
-        >
+        <button type="submit" className={`btn h-full w-full whitespace-nowrap px-7 ${dark ? "btn-ivory" : "btn-ink"}`}>
           Check availability
         </button>
       </div>
       {error && (
-        <p role="alert" className="px-5 pb-3 text-sm text-ochre md:hidden">
+        <p role="alert" className={`px-5 pb-3 text-sm md:hidden ${dark ? "text-ochre" : "text-danger"}`}>
           {error}
         </p>
       )}

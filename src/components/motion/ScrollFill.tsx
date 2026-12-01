@@ -8,7 +8,7 @@ import { useRef } from "react";
  * large text), so the heading is readable before it fills — the effect is emphasis, not reveal.
  */
 const UNREAD = { light: "#8a857d", dark: "#8f9a90" } as const;
-const READ = { light: "#141715", dark: "#f5f1e8" } as const;
+const READ = { light: "#1c1a17", dark: "#f6f2ea" } as const;
 
 function Word({ word, progress, range, tone }: { word: string; progress: MotionValue<number>; range: [number, number]; tone: "light" | "dark" }) {
   const color = useTransform(progress, range, [UNREAD[tone], READ[tone]]);
