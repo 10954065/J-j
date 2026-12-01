@@ -43,7 +43,7 @@ function AccessRequired({ reference }: { reference: string }) {
     <div className="max-w-xl">
       <h1 className="font-display text-headline">Find your booking</h1>
       <p className="mt-5 text-graphite">For your privacy, please open this booking from your confirmation email or confirm your email address.</p>
-      <Link href={`/booking/lookup?ref=${encodeURIComponent(reference)}`} className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-7 text-sm font-semibold text-ivory">
+      <Link href={`/booking/lookup?ref=${encodeURIComponent(reference)}`} className="mt-8 inline-flex h-12 items-center bg-ink px-7 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ivory">
         Look up my booking
       </Link>
     </div>
@@ -79,10 +79,10 @@ async function BookingDetails({ params, searchParams }: PageProps<"/booking/[ref
       <div className="lg:col-span-7">
         <p className="eyebrow text-ochre-deep">Reservation {r.reference}</p>
         <h1 className="mt-4 font-display text-headline">{headline}</h1>
-        {banner && <p role="status" className={`mt-6 rounded-xl p-4 text-sm ${banner.tone}`}>{banner.text}</p>}
+        {banner && <p role="status" className={`mt-6 p-4 text-sm ${banner.tone}`}>{banner.text}</p>}
         {EXPLANATIONS[r.status] && <p className="mt-6 max-w-xl text-graphite">{EXPLANATIONS[r.status]}</p>}
 
-        <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink/10 ring-1 ring-ink/10 sm:grid-cols-2">
+        <dl className="mt-10 grid gap-px overflow-hidden bg-ink/10 ring-1 ring-ink/10 sm:grid-cols-2">
           {[
             ["Status", STATUS_LABELS[r.status] ?? r.status],
             ["Accommodation", o.name],
@@ -100,18 +100,18 @@ async function BookingDetails({ params, searchParams }: PageProps<"/booking/[ref
 
         <div className="mt-10 flex flex-wrap gap-3">
           {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full px-6 text-sm font-semibold ring-1 ring-ink/20 hover:bg-sand">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center px-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] ring-1 ring-ink/20 hover:bg-sand">
               Message us on WhatsApp
             </a>
           )}
-          <Link href="/legal/cancellation" className="inline-flex h-12 items-center rounded-full px-6 text-sm font-semibold ring-1 ring-ink/20 hover:bg-sand">
+          <Link href="/legal/cancellation" className="inline-flex h-12 items-center px-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] ring-1 ring-ink/20 hover:bg-sand">
             Cancellation policy
           </Link>
         </div>
       </div>
 
       <aside className="lg:col-span-5">
-        <div className="rounded-2xl bg-paper p-6 ring-1 ring-ink/10 md:p-8">
+        <div className=" bg-paper p-6 ring-1 ring-ink/10 md:p-8">
           <h2 className="font-display text-2xl">Price</h2>
           <div className="mt-4">
             <PriceSummary snapshot={r.pricing} nights={r.nights} />

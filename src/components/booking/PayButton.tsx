@@ -29,7 +29,7 @@ export function PayButton({ reference, kind, label }: { reference: string; kind:
 
   return (
     <div className="mt-6">
-      <button type="button" onClick={pay} disabled={busy} className="h-13 w-full rounded-full bg-ochre px-6 text-sm font-semibold text-ink transition hover:bg-ink hover:text-ivory disabled:opacity-60">
+      <button type="button" onClick={pay} disabled={busy} className="h-13 w-full bg-ochre px-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink transition hover:bg-ink hover:text-ivory disabled:opacity-60">
         {busy ? "Opening secure checkout…" : label}
       </button>
       {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}

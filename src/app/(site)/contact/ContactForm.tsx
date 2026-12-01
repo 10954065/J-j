@@ -4,7 +4,7 @@ import { useActionState, useEffect } from "react";
 import { track } from "@/lib/track";
 import { submitEnquiry, type EnquiryState } from "./actions";
 
-const input = "mt-2 h-12 w-full rounded-xl bg-paper px-4 ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ochre aria-[invalid=true]:ring-danger";
+const input = "mt-2 h-12 w-full bg-paper px-4 ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ochre aria-[invalid=true]:ring-danger";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle", message: null });
@@ -14,7 +14,7 @@ export function ContactForm() {
 
   if (state.status === "sent") {
     return (
-      <p role="status" className="rounded-2xl bg-sand p-8 font-display text-2xl leading-snug">
+      <p role="status" className=" bg-sand p-8 font-display text-2xl leading-snug">
         {state.message}
       </p>
     );
@@ -46,7 +46,7 @@ export function ContactForm() {
         <label htmlFor="c-message" className="text-sm font-medium">
           Message
         </label>
-        <textarea id="c-message" name="message" rows={6} required aria-invalid={Boolean(err("message"))} className="mt-2 w-full rounded-xl bg-paper p-4 ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ochre aria-[invalid=true]:ring-danger" />
+        <textarea id="c-message" name="message" rows={6} required aria-invalid={Boolean(err("message"))} className="mt-2 w-full bg-paper p-4 ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ochre aria-[invalid=true]:ring-danger" />
         {err("message") && <p className="mt-1.5 text-xs text-danger">{err("message")}</p>}
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px]" />
@@ -56,7 +56,7 @@ export function ContactForm() {
         </p>
       )}
       <div className="sm:col-span-2">
-        <button type="submit" disabled={pending} className="h-13 rounded-full bg-ink px-8 text-sm font-semibold text-ivory transition hover:bg-forest disabled:opacity-60">
+        <button type="submit" disabled={pending} className="h-13 bg-ink px-8 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ivory transition hover:bg-forest disabled:opacity-60">
           {pending ? "Sending…" : "Send message"}
         </button>
         <p className="mt-3 text-xs text-muted">We use your details only to reply to this enquiry.</p>

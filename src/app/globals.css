@@ -50,9 +50,13 @@
     background: var(--color-ochre);
     color: var(--color-ink);
   }
+  /* Focus rings keep ≥ 3:1 against their ground: deep bronze on ivory, light bronze on dark panels. */
   :focus-visible {
-    outline: 2px solid var(--color-ochre);
+    outline: 2px solid var(--color-ochre-deep);
     outline-offset: 3px;
+  }
+  :where(.bg-ink, .bg-forest, .bg-slate) :focus-visible {
+    outline-color: var(--color-ochre);
   }
   h1,
   h2,

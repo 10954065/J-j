@@ -19,15 +19,16 @@ export default async function PolicyPage({ params }: PageProps<"/legal/[slug]">)
   const policy = await getPolicy(slug);
   if (!policy) notFound();
   return (
-    <article className="container-x max-w-3xl pb-28 pt-36 md:pt-44">
+    <article className="container-x max-w-3xl pb-28 pt-36 md:pt-48">
       <p className="eyebrow text-ochre-deep">Policies · version {policy.version}</p>
-      <h1 className="mt-4 font-display text-headline">{policy.title}</h1>
+      <h1 className="mt-6 font-display text-headline">{policy.title}</h1>
       {policy.draft && (
-        <p role="note" className="mt-6 rounded-xl bg-sand p-4 text-sm text-ink">
+        <p role="note" className="mt-8 border-l-2 border-ochre-deep bg-sand px-5 py-4 text-sm text-ink">
           This document is a draft awaiting review and may change before it takes effect.
         </p>
       )}
-      <div className="mt-10">
+      <div className="rule mt-12" />
+      <div className="mt-12">
         <Markdown source={policy.body} />
       </div>
     </article>
