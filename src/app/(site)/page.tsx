@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Hero } from "@/components/site/Hero";
 import { HorizontalStrip } from "@/components/site/HorizontalStrip";
 import { ArrowLink, SectionHeading } from "@/components/site/Section";
-import { StayPlanner } from "@/components/site/StayPlanner";
+import { ReserveInvite } from "@/components/site/ReserveInvite";
 import { pickMedia } from "@/lib/media";
 import { block, getAmenities, getContent, getGallery, getHeroMedia, getOptions, getProperty } from "@/lib/site";
 import { formatMoney } from "@/lib/booking/money";
@@ -28,6 +28,8 @@ export default async function HomePage() {
   const living = pickMedia(gallery.media, "living", 1, used);
   const strip = [...pickMedia(gallery.media, "bedrooms", 4, used), ...pickMedia(gallery.media, "living", 2, used), ...pickMedia(gallery.media, "kitchens", 1, used)];
   const mosaic = [...pickMedia(gallery.media, "exterior", 2, used), ...pickMedia(gallery.media, "bathrooms", 1, used), ...pickMedia(gallery.media, "pool", 1, used), ...pickMedia(gallery.media, "bedrooms", 1, used)];
+  // The next unused pool photograph (the pool and pavilion lit at night) sits behind the closing card.
+  const inviteImage = pickMedia(gallery.media, "pool", 1, used)[0] ?? poster;
   const featuredAmenities = amenities.filter((a) => a.featured);
   const maxRooms = option ? Math.min(option.units.length, Math.ceil(option.maxGuests / option.guestsPerRoom)) : 0;
 
@@ -183,19 +185,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Reservation CTA */}
-      <section className="relative isolate overflow-hidden bg-ink text-ivory">
-        {architecture[0] && (
-          <Image src={poster.url} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-35" aria-hidden />
-        )}
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/70 to-ink/40" />
-        <div className="container-x py-28 md:py-44">
-          <SectionHeading tone="dark" title={cta.title ?? "Your stay begins here."} body={cta.body} className="max-w-3xl" />
-          <Reveal delay={0.25} className="mt-12 max-w-4xl">
-            <StayPlanner maxGuests={option?.maxGuests ?? 12} />
-          </Reveal>
-        </div>
-      </section>
+      <ReserveInvite
+        image={inviteImage}
+        title={cta.title ?? "Your stay begins here."}
+        body={cta.body}
+        maxGuests={option?.maxGuests ?? 12}
+        whatsappNumber={property.whatsapp}
+      />
     </>
   );
 }
