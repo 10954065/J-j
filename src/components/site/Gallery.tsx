@@ -17,7 +17,7 @@ export function Gallery({ categories, media }: Props) {
 
   return (
     <>
-      <div role="tablist" aria-label="Gallery categories" className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
+      <div role="tablist" aria-label="Gallery categories" className="flex gap-8 overflow-x-auto border-b border-ink/10 [scrollbar-width:none]">
         {[{ slug: "all", name: "All" }, ...categories].map((c) => {
           const count = c.slug === "all" ? media.length : media.filter((m) => m.categorySlug === c.slug).length;
           if (count === 0) return null;
@@ -29,9 +29,11 @@ export function Gallery({ categories, media }: Props) {
               aria-selected={selected}
               type="button"
               onClick={() => setFilter(c.slug)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${selected ? "bg-ink text-ivory" : "bg-sand text-ink hover:bg-stone"}`}
+              className={`-mb-px shrink-0 border-b py-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] transition-colors ${
+                selected ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
+              }`}
             >
-              {c.name} <span className="opacity-60">{count}</span>
+              {c.name} <span className="ml-1 font-display text-sm normal-case tracking-normal">{count}</span>
             </button>
           );
         })}

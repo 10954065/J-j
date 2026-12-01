@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MaskedLines, Reveal } from "@/components/motion/Reveal";
@@ -69,9 +70,48 @@ export function ArrowLink({ href, children, tone = "light" }: { href: string; ch
   );
 }
 
-/** Interior page masthead: chapter eyebrow, large serif title and a lede set to the right, closed by a hairline. */
-export function PageIntro({ eyebrow, title, body, numeral }: { eyebrow: string; title: string; body?: string; numeral?: string }) {
+/**
+ * Interior page masthead: chapter eyebrow, large serif title and a lede set to the right, then either
+ * a framed, preloaded photograph or a closing hairline.
+ */
+export function PageIntro({
+  eyebrow,
+  title,
+  body,
+  numeral,
+  image,
+}: {
+  eyebrow: string;
+  title: string;
+  body?: string;
+  numeral?: string;
+  image?: { url: string; alt: string };
+}) {
   const lines = title.split(/(?<=[,.])\s+/).filter(Boolean);
+  if (image) {
+    return (
+      <section className="container-x pt-36 md:pt-48">
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <Eyebrow numeral={numeral}>{eyebrow}</Eyebrow>
+            <h1 className="mt-6 font-display text-headline">
+              <MaskedLines lines={lines} />
+            </h1>
+          </div>
+          {body && (
+            <Reveal delay={0.2} className="md:col-span-4">
+              <p className="max-w-md text-[1.0625rem] leading-[1.8] text-graphite">{body}</p>
+            </Reveal>
+          )}
+        </div>
+        <div className="relative mt-12 aspect-[4/3] overflow-hidden bg-stone md:mt-16 md:aspect-[21/9]">
+          <div className="jj-settle absolute inset-0">
+            <Image src={image.url} alt={image.alt} fill preload sizes="(min-width: 1472px) 1360px, 92vw" className="object-cover" />
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="container-x pt-36 md:pt-48">
       <div className="grid gap-10 pb-14 md:grid-cols-12 md:items-end md:pb-20">

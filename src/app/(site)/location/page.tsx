@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
-import { ArrowLink, SectionHeading } from "@/components/site/Section";
+import { ArrowLink, Eyebrow, PageIntro, SectionHeading } from "@/components/site/Section";
 import { stayEnquiryMessage, whatsappLink } from "@/lib/contact";
 import { pickMedia } from "@/lib/media";
 import { block, getContent, getGallery, getProperty } from "@/lib/site";
@@ -24,53 +23,68 @@ export default async function LocationPage() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-ink text-ivory">
-        {hero && <Image src={hero.url} alt={hero.alt} fill preload sizes="100vw" className="-z-10 object-cover" />}
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/25 to-ink/40" />
-        <div className="container-x pb-16 pt-40">
-          <SectionHeading as="h1" tone="dark" eyebrow={`${property.locality} · ${property.region}`} title={intro.title ?? "Finding us in Aburi"} body={intro.body} />
-        </div>
-      </section>
+      <PageIntro eyebrow={`${property.locality} · ${property.region}`} title={intro.title ?? "Finding us in Aburi"} body={intro.body} image={hero} />
 
-      <section className="container-x grid gap-12 py-24 md:grid-cols-12">
+      <section className="container-x grid gap-16 py-24 md:grid-cols-12 md:py-36">
         <div className="md:col-span-5">
-          <SectionHeading eyebrow="Getting here" title="Directions with your confirmation." />
+          <SectionHeading numeral="I" eyebrow="Getting here" title="Directions with your confirmation." size="title" />
           <Reveal delay={0.1}>
-            <p className="mt-6 leading-relaxed text-graphite">{property.directions}</p>
+            <p className="mt-7 leading-[1.8] text-graphite">{property.directions}</p>
             {property.addressLine && (
-              <p className="mt-4 font-medium">
+              <p className="mt-5 font-display text-2xl">
                 {property.addressLine}, {property.locality}
               </p>
             )}
-            <p className="mt-6 text-sm text-muted">
-              Check-in from {property.checkInTime}, check-out by {property.checkOutTime}. Staff are on site 24 hours to welcome you, and parking is free within the compound.
-            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <dl className="mt-10 border-t border-ink/15 text-sm">
+              {[
+                ["Check-in", `From ${property.checkInTime}`],
+                ["Check-out", `By ${property.checkOutTime}`],
+                ["On arrival", "Staff on site 24 hours"],
+                ["Parking", "Free, within the compound"],
+              ].map(([k, v]) => (
+                <div key={k} className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-4">
+                  <dt className="eyebrow text-muted">{k}</dt>
+                  <dd className="text-right">{v}</dd>
+                </div>
+              ))}
+            </dl>
             {whatsapp && (
-              <div className="mt-8">
+              <div className="mt-10">
                 <ArrowLink href={whatsapp}>Ask us for directions on WhatsApp</ArrowLink>
               </div>
             )}
           </Reveal>
-          {nearby.body && (
-            <Reveal delay={0.15} className="mt-12">
-              <h3 className="eyebrow text-ochre-deep">{nearby.title ?? "Nearby"}</h3>
-              <p className="mt-3 whitespace-pre-line leading-relaxed text-graphite">{nearby.body}</p>
-            </Reveal>
-          )}
         </div>
-        <div className="md:col-span-7">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand ring-1 ring-ink/10">
+        <figure className="md:col-span-6 md:col-start-7">
+          <div className="relative aspect-[4/5] overflow-hidden bg-sand ring-1 ring-ink/10">
             <iframe
               title={`Map of ${property.locality}, ${property.region}`}
               src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=13&output=embed`}
-              className="absolute inset-0 h-full w-full"
+              className="absolute inset-0 h-full w-full grayscale-[0.6]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <p className="mt-3 text-xs text-muted">The map shows the {property.locality} area. The exact address is shared with confirmed guests.</p>
-        </div>
+          <figcaption className="mt-4 text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+            The {property.locality} area · exact address shared with confirmed guests
+          </figcaption>
+        </figure>
       </section>
+
+      {nearby.body && (
+        <section className="bg-sand py-24 md:py-32">
+          <div className="container-x grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <Eyebrow numeral="II">{nearby.title ?? "Nearby"}</Eyebrow>
+            </div>
+            <Reveal className="md:col-span-7 md:col-start-6">
+              <p className="whitespace-pre-line font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-snug">{nearby.body}</p>
+            </Reveal>
+          </div>
+        </section>
+      )}
     </>
   );
 }
