@@ -46,9 +46,18 @@ export function Hero({ copy, poster, video, maxGuests }: Props) {
       </div>
 
       <figure className="relative mt-12 md:mt-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-stone sm:aspect-[16/9] lg:aspect-[21/9]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-stone sm:aspect-[16/9] lg:aspect-[21/9]">
           <div className="jj-settle absolute inset-0">
-            <Image src={poster.url} alt={poster.alt} fill preload sizes="(min-width: 1472px) 1360px, 92vw" className="object-cover" />
+            {/* LCP element: fetched at high priority; phones get a smaller file (fewer pixels to decode). */}
+            <Image
+              src={poster.url}
+              alt={poster.alt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1472px) 1360px, (min-width: 768px) 92vw, 75vw"
+              className="object-cover"
+            />
             {video && <HeroFilm video={video} poster={poster.url} />}
           </div>
         </div>
