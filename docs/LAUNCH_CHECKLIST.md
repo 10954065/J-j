@@ -43,9 +43,23 @@
 - [ ] Airbnb import + export connected; *Sync now* succeeds; scheduled job verified in sync history
 - [ ] Original photographs / hero film uploaded with alt text and rights notes
 - [ ] Staff accounts created with correct roles; temporary passwords changed
-- [ ] Google Search Console: verify domain, submit `/sitemap.xml`
-- [ ] Google Business Profile updated with the website link
-- [ ] Instagram bio link updated to the website
+- [ ] Google Search Console: verify the domain (set `GOOGLE_SITE_VERIFICATION` or use DNS), submit `/sitemap.xml`, request indexing of `/`, `/residence`, `/experiences`, `/location`
+- [ ] Bing Webmaster Tools: verify (`BING_SITE_VERIFICATION`) and submit the sitemap
 - [ ] Lighthouse run on the live domain (record the Performance score)
+- [ ] Share preview checked: paste the live URL into WhatsApp and the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) — the Jay Jordans card should appear
+- [ ] Rich results: test the homepage in [Google's Rich Results Test](https://search.google.com/test/rich-results) (LodgingBusiness)
+
+## Ranking for "villa / apartments in Aburi"
+
+The site now targets these searches in titles, descriptions, headings, the location and things-to-do
+content and structured data. No one can guarantee first place; for a local search like this, what
+moves the result most is off-site:
+
+- [ ] **Google Business Profile** (biggest factor for "in Aburi" searches and Google Maps): category *Villa* or *Holiday apartment rental*, exact map pin, the website link, opening hours "Open 24 hours", 20+ photos, the amenities (pool, hot tub, parking, Wi-Fi) and activities (quad biking, bikes)
+- [ ] Ask every guest for a **Google review** after check-out (a short link in the thank-you email/WhatsApp); reply to each one
+- [ ] Enter the **verified coordinates** in the admin (Property → latitude/longitude) so the site's structured data carries the exact location
+- [ ] Use the same name, phone and locality everywhere: website, Google, Airbnb, Booking.com, Instagram, Facebook
+- [ ] Link to the website from the Airbnb/Booking.com profiles where allowed, Instagram and Facebook bios, and any Ghana travel directories or blogs that list Aburi stays
+- [ ] Post new photos/reels regularly (quad biking, pool evenings) with "Aburi" in the caption, linking to the site
 - [ ] Database backup schedule confirmed; restore drill booked
 - [ ] Handover walkthrough with the operations team (ADMIN_GUIDE.md)
