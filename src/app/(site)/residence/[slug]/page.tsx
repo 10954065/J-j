@@ -21,7 +21,6 @@ export async function generateMetadata({ params }: PageProps<"/residence/[slug]"
     title: option.name,
     description: option.summary,
     alternates: { canonical: `/residence/${option.slug}` },
-    openGraph: option.cover ? { images: [{ url: option.cover.url, alt: option.cover.alt }] } : undefined,
   };
 }
 

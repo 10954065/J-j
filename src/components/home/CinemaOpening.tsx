@@ -34,7 +34,7 @@ function HeroCopy({ hero }: { hero: Record<string, string> }) {
         <span>Eastern Region</span>
       </p>
       <div className="flex flex-col items-center px-6 text-center">
-        <p className="jj-fade-up eyebrow text-[0.625rem] text-ivory/90 [animation-delay:0.45s]">Private residence · Hillside living</p>
+        <p className="jj-fade-up eyebrow text-[0.625rem] text-ivory/90 [animation-delay:0.45s]">Private villa &amp; apartments in Aburi</p>
         <h1 id="hero-title" className="mt-6 font-display text-[clamp(3.2rem,0.9rem+7.6vw,8.4rem)] capitalize leading-[0.98]">
           <span className="mb-[-0.16em] block overflow-hidden pb-[0.16em]">
             <span className="jj-rise block [animation-delay:0.1s]">{first}</span>
@@ -89,10 +89,9 @@ function Photo({ image, video }: { image: Media; video: Media | null }) {
 /** Darkens the photograph under the headline; heavier on phones, where the headline covers the brightest wall. */
 function Shade() {
   return (
-    <>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(19_25_21/0.55),rgb(19_25_21/0.25)_60%,rgb(19_25_21/0.55))]" />
-      <div className="absolute inset-0 bg-[rgb(19_25_21/0.3)] md:hidden" />
-    </>
+    // One gradient layer (darker on phones) rather than a flat overlay, so contrast checkers treat
+    // the text as sitting on the photograph instead of on the page background.
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(19_25_21/0.7),rgb(19_25_21/0.48)_60%,rgb(19_25_21/0.7))] md:bg-[radial-gradient(ellipse_at_center,rgb(19_25_21/0.55),rgb(19_25_21/0.25)_60%,rgb(19_25_21/0.55))]" />
   );
 }
 

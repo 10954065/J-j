@@ -21,20 +21,36 @@ const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Jay Jordans Apartments — Private hillside residence in Aburi, Ghana",
+    default: "Jay Jordans Apartments — Private Villa with Pool in Aburi, Ghana",
     template: "%s · Jay Jordans Apartments, Aburi",
   },
   description:
-    "A contemporary hillside residence in Aburi, Ghana, with a private pool, Jacuzzi and en-suite bedrooms opened for your party. Book directly with our team.",
+    "A private villa and apartments in Aburi, Ghana: en-suite bedrooms, a pool and Jacuzzi, two kitchens and 24-hour security in the cool hills above Accra. Book directly with our team.",
   applicationName: "Jay Jordans Apartments",
+  keywords: [
+    "villa in Aburi",
+    "apartments in Aburi",
+    "Aburi accommodation",
+    "Aburi villa with pool",
+    "holiday home Aburi",
+    "short stay Aburi",
+    "private villa Ghana",
+    "Eastern Region Ghana accommodation",
+    "weekend getaway near Accra",
+  ],
+  // The share image comes from app/opengraph-image.jpg, so every page previews with the branded card.
   openGraph: {
     type: "website",
     siteName: "Jay Jordans Apartments",
     locale: "en_GH",
-    images: [{ url: "/media/property/cover-1.jpg", width: 1920, height: 1080, alt: "Jay Jordans Apartments lit at night in Aburi" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  // Set GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION to the codes Search Console and Bing Webmaster Tools give you.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {

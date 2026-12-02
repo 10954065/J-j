@@ -7,8 +7,9 @@ import { formatMoney } from "@/lib/booking/money";
 import { getOptions, getProperty } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "The Residence — rooms & arrangements",
-  description: "En-suite bedrooms on the ground and second floors, opened to match your party, with a shared pool, Jacuzzi, living room and two kitchens.",
+  title: "Rooms & apartments in Aburi — The Residence",
+  description:
+    "En-suite bedrooms across two floors of a private villa in Aburi, opened to match your party, with a pool, Jacuzzi, living room and two full kitchens shared only by your group.",
   alternates: { canonical: "/residence" },
 };
 

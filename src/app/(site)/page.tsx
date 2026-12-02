@@ -1,11 +1,20 @@
 import { CinemaOpening } from "@/components/home/CinemaOpening";
 import { CollectionSlides, type Slide } from "@/components/home/CollectionSlides";
 import { Courtyard } from "@/components/home/Courtyard";
-import { ContactPanel, FloorSpread, Manifesto, NightPanel, StayCards } from "@/components/home/Sections";
+import type { Metadata } from "next";
+import { ContactPanel, FloorSpread, Manifesto, NightPanel, StayCards, ThingsToDo } from "@/components/home/Sections";
 import { LodgingJsonLd } from "@/components/site/LodgingJsonLd";
+import { AROUND_ABURI, AT_THE_HOUSE } from "@/lib/activities";
 import { formatMoney } from "@/lib/booking/money";
 import { pickMedia } from "@/lib/media";
 import { block, getAmenities, getContent, getGallery, getHeroMedia, getOptions, getProperty, type Media } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: "Jay Jordans Apartments — Private Villa with Pool in Aburi, Ghana" },
+  description:
+    "A private villa and apartments in Aburi, Ghana: en-suite bedrooms, a pool and Jacuzzi, quad biking, board games and two kitchens in the cool hills above Accra. Book directly.",
+  alternates: { canonical: "/" },
+};
 
 /** First unused photograph whose description matches, preferring one category; never repeats. */
 function pickByAlt(all: Media[], pattern: RegExp, used: Set<string>, category?: string): Media | undefined {
@@ -72,7 +81,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <LodgingJsonLd property={property} image={poster.url} />
+      <LodgingJsonLd property={property} image={poster.url} images={[poolImage.url, livingImage.url, bedroomImage.url]} rooms={option?.units.length} />
       <CinemaOpening hero={block(content, "home.hero")} intro={intro} image={poster} video={hero.video} />
       <Manifesto block={residence} aside={intro.body} highlights={amenities.filter((a) => a.featured).slice(0, 5).map((a) => a.name)} />
       <CollectionSlides label="The residence" slides={slides} />
@@ -95,6 +104,7 @@ export default async function HomePage() {
           { image: kitchenImage, tag: "One on each floor", where: "Cook together", name: "The kitchens", specs: "Oven · microwave · toaster · kettle · blender" },
         ]}
       />
+      <ThingsToDo atHouse={AT_THE_HOUSE} around={AROUND_ABURI} />
       <ContactPanel title={cta.title ?? "Your stay begins here."} body={cta.body} maxGuests={maxGuests} />
     </>
   );
