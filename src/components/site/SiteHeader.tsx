@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "./Wordmark";
 
 const NAV = [
+  { href: "/", label: "Home" },
   { href: "/residence", label: "The Residence" },
   { href: "/experiences", label: "Experiences" },
   { href: "/gallery", label: "Gallery" },
@@ -79,7 +80,16 @@ export function SiteHeader() {
 
   const onDark = open || tone === "dark";
   // Once scrolled, the bar gets a backing in its tone so it never sits bare over headlines or copy.
-  const backing = open || !scrolled ? "bg-transparent" : onDark ? "bg-ink/45 backdrop-blur-md" : "bg-paper/90 shadow-[0_1px_0_rgba(48,59,49,0.1)] backdrop-blur-md";
+  // At the top over a photograph, a soft shade keeps the light text legible on bright skies and walls.
+  const backing = open
+    ? "bg-transparent"
+    : !scrolled
+      ? onDark
+        ? "bg-linear-to-b from-ink/45 to-transparent"
+        : "bg-transparent"
+      : onDark
+        ? "bg-ink/45 backdrop-blur-md"
+        : "bg-paper/90 shadow-[0_1px_0_rgba(48,59,49,0.1)] backdrop-blur-md";
 
   return (
     <header
@@ -94,7 +104,8 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
           {NAV.map((item) => {
-            const active = pathname.startsWith(item.href);
+            // "/" prefixes every path, so Home is only active on the homepage itself.
+            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className="group relative py-2 text-[0.8125rem] tracking-[0.02em]">
                 {item.label}
