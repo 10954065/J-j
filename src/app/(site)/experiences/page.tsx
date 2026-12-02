@@ -3,12 +3,15 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealImage } from "@/components/motion/RevealImage";
 import { ArrowLink, Eyebrow, PageIntro, SectionHeading } from "@/components/site/Section";
+import { ThingsToDo } from "@/components/home/Sections";
+import { AROUND_ABURI, AT_THE_HOUSE } from "@/lib/activities";
 import { pickMedia } from "@/lib/media";
 import { block, getAmenities, getContent, getGallery } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Experiences & amenities",
-  description: "A private pool and Jacuzzi, patios on two floors, a living room with sound system, two full kitchens, housekeeping and 24-hour security at Jay Jordans, Aburi.",
+  title: "Things to do — quad biking, pool, Jacuzzi & more",
+  description:
+    "Quad biking, a private pool and Jacuzzi, bikes, board games, music and movie nights, two full kitchens and the Aburi Botanical Gardens nearby — things to do at Jay Jordans villa, Aburi.",
   alternates: { canonical: "/experiences" },
 };
 
@@ -56,10 +59,12 @@ export default async function ExperiencesPage() {
         );
       })}
 
-      <section className="bg-sand py-24 md:py-36">
+      <ThingsToDo atHouse={AT_THE_HOUSE} around={AROUND_ABURI} numeral="V" linkToExperiences={false} />
+
+      <section className="py-24 md:py-36">
         <div className="container-x grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
-            <SectionHeading numeral="V" eyebrow="Looked after" title="Quietly taken care of." body="Practical comforts that make a stay in the hills easy." />
+            <SectionHeading numeral="VI" eyebrow="Looked after" title="Quietly taken care of." body="Practical comforts that make a stay in the hills easy." />
           </div>
           <ul className="grid self-end border-t border-ink/15 sm:grid-cols-2 md:col-span-6 md:col-start-7">
             {services.map((a, i) => (

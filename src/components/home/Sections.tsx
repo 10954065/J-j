@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MaskedLines, Reveal } from "@/components/motion/Reveal";
 import { ArrowLink, ArrowUpRight, Eyebrow, SectionHeading, splitAccent } from "@/components/site/Section";
 import { StayPlanner } from "@/components/site/StayPlanner";
+import type { Activity } from "@/lib/activities";
 import type { Media } from "@/lib/site";
 
 /** 01 — the statement: how a stay works, beside the house's own words. */
@@ -125,6 +126,45 @@ export function StayCards({ spaces }: { spaces: Space[] }) {
           </Reveal>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function ActivityList({ title, items, className = "" }: { title: string; items: Activity[]; className?: string }) {
+  return (
+    <div className={className}>
+      <h3 className="eyebrow text-muted">{title}</h3>
+      <ol className="mt-6 border-t border-ink/15">
+        {items.map((activity, i) => (
+          <Reveal as="li" key={activity.name} delay={(i % 3) * 0.05} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-ink/15 py-6">
+            <span aria-hidden className="numeral pt-2 text-[0.75rem] text-muted">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <p className="font-display text-[1.9rem] leading-tight">{activity.name}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{activity.detail}</p>
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** 05 — things to do: what the house offers, and what is close by in Aburi. */
+export function ThingsToDo({ atHouse, around, numeral = "05", linkToExperiences = true }: { atHouse: Activity[]; around: Activity[]; numeral?: string; linkToExperiences?: boolean }) {
+  return (
+    <section className="bg-sand py-28 md:py-40">
+      <div className="container-x">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+          <SectionHeading numeral={numeral} eyebrow="Things to do" title="Ride out. Swim. Stay up late." />
+          {linkToExperiences && <ArrowLink href="/experiences">All experiences</ArrowLink>}
+        </div>
+        <div className="mt-16 grid gap-16 md:mt-20 md:grid-cols-12">
+          <ActivityList title="At the house" items={atHouse} className="md:col-span-7" />
+          <ActivityList title="Around Aburi" items={around} className="md:col-span-4 md:col-start-9" />
+        </div>
+      </div>
     </section>
   );
 }

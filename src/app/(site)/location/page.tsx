@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowLink, Eyebrow, PageIntro, SectionHeading } from "@/components/site/Section";
+import { AROUND_ABURI } from "@/lib/activities";
 import { stayEnquiryMessage, whatsappLink } from "@/lib/contact";
 import { pickMedia } from "@/lib/media";
 import { block, getContent, getGallery, getProperty } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Location — Aburi, Eastern Region",
-  description: "Jay Jordans Apartments is in the hills of Aburi, Eastern Region, Ghana. Directions are shared with every confirmed guest.",
+  title: "Aburi, Ghana — location & things to do nearby",
+  description:
+    "Jay Jordans is a private villa in the cool hills of Aburi, Eastern Region, about an hour from Accra — close to the Aburi Botanical Gardens and the town's wood carvers. Directions come with every confirmed booking.",
   alternates: { canonical: "/location" },
 };
 
@@ -73,18 +75,30 @@ export default async function LocationPage() {
         </figure>
       </section>
 
-      {nearby.body && (
-        <section className="bg-sand py-24 md:py-32">
-          <div className="container-x grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <Eyebrow numeral="II">{nearby.title ?? "Nearby"}</Eyebrow>
-            </div>
-            <Reveal className="md:col-span-7 md:col-start-6">
-              <p className="whitespace-pre-line font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-snug">{nearby.body}</p>
-            </Reveal>
+      <section className="bg-sand py-24 md:py-32">
+        <div className="container-x grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Eyebrow numeral="II">{nearby.title || "Around Aburi"}</Eyebrow>
+            <h2 className="mt-6 font-display text-title">Why stay in Aburi.</h2>
           </div>
-        </section>
-      )}
+          <div className="md:col-span-7 md:col-start-6">
+            {nearby.body ? (
+              <Reveal>
+                <p className="whitespace-pre-line font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-snug">{nearby.body}</p>
+              </Reveal>
+            ) : (
+              <ul className="border-t border-ink/15">
+                {AROUND_ABURI.map((place, i) => (
+                  <Reveal as="li" key={place.name} delay={i * 0.05} className="border-b border-ink/15 py-6">
+                    <p className="font-display text-[1.9rem] leading-tight">{place.name}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{place.detail}</p>
+                  </Reveal>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
