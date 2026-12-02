@@ -103,13 +103,19 @@ staff set the agreed price. The full breakdown is snapshotted onto the reservati
 Public pages are prerendered with `'use cache'` data tagged `site` (hourly lifetime). Every admin edit
 that affects public content calls `updateTag("site")`, so changes appear immediately. Availability,
 quotes, bookings and admin are always request-time. The hero is server-rendered and its entrance runs
-in CSS (not JavaScript), so the headline and copy paint before hydration. In the editorial design the
-framed hero photograph is the largest element: it is preloaded at high priority and sized per
-viewport (29 KB on phones). Lab LCP on throttled mobile is 3.1 s; measure again on the live CDN.
+in CSS (not JavaScript), so the headline and copy paint before hydration. The full-screen hero
+photograph is the largest element: it is preloaded at high priority and sized per viewport. Lab LCP on
+throttled mobile (Slow 4G, 4× CPU) is 2.6 s with CLS 0.00; measure again on the live CDN.
 
-The visual system lives in `globals.css` tokens and a few house classes (`.btn`, `.eyebrow`,
-`.numeral`, `.rule`) plus the editorial components in `src/components/site/Section.tsx`
-(`Eyebrow`, `SectionHeading`, `PageIntro`, `ArrowLink`).
+The visual system lives in `globals.css` tokens (linen paper, deep greens, sage accents; Cormorant
+Garamond for display, Manrope for text) and a few house classes (`.btn`, `.btn-round`, `.eyebrow`,
+`.numeral`, `.rule`), plus the shared components in `src/components/site/Section.tsx` (`Eyebrow`,
+`SectionHeading`, `PageIntro`, `ArrowLink`). The homepage is a sequence of full-screen "cinema"
+sections in `src/components/home/`: pinned sections use `position: sticky` inside a tall wrapper and
+read their progress from `usePinProgress` (window scroll, measured per frame). Sections over dark
+photographs set `data-header-tone="dark"` so the fixed header switches to light text; a pinned section
+that changes tone mid-scroll dispatches `HEADER_TONE_EVENT`. With reduced motion every pinned section
+renders as plain stacked panels.
 
 ## Reuse for future Sunleon projects
 

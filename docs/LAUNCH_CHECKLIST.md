@@ -7,8 +7,8 @@
 | Unit + integration tests (`npm test`, real Postgres) | 74 passing — incl. 8 concurrent bookings for the same dates (exactly one succeeds), payment idempotency, late-payment safety, calendar sync |
 | End-to-end browser tests (`npm run test:e2e`, desktop + Pixel 7) | 50 passing, 1 skipped by design — booking flow, admin, permissions, no horizontal overflow on 11 pages, axe WCAG 2.2 AA (no serious/critical issues) |
 | Typecheck / lint / production build | Clean |
-| Lighthouse (production build, mobile, localhost) | Home (editorial redesign): Accessibility 100 · Best Practices 100 · SEO 100. Reserve and Residence: 100 · 100 · 100 before the redesign, and they pass the axe scan in the e2e suite after it |
-| Core Web Vitals (lab, home, Slow 4G + 4× CPU) | LCP 3.1 s · CLS 0.00. The framed photograph (29 KB on phones, high priority) is now the largest element; the previous dark hero measured 2.1 s because its headline painted first. Re-measure on the live CDN |
+| Lighthouse (production build, mobile, localhost) | Home (cinema redesign): Accessibility 100 · Best Practices 100 · SEO 100. All other public pages pass the axe WCAG 2.2 AA scan in the e2e suite |
+| Core Web Vitals (lab, home, Slow 4G + 4× CPU) | LCP 2.6 s · CLS 0.00. The full-screen hero photograph (high priority, preloaded) is the largest element. Re-measure on the live CDN |
 | Lighthouse Performance score | Not yet measured on the real host — measure after deployment (TTFB on Vercel's CDN will differ from localhost) |
 | Live Paystack payment | **Not tested** — no keys yet. Server-side logic is covered by integration tests with verified-transaction fixtures |
 | Live email delivery | **Not tested** — no Resend key yet. Messages are recorded as "skipped" |
