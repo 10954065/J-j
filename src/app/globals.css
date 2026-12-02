@@ -1,35 +1,39 @@
 @import "tailwindcss";
 
 /*
- * Jay Jordans design tokens — quiet luxury, drawn from the property itself:
- * marble ivory and stone, espresso slate, and a muted bronze taken from the stone cladding.
- * Every text pairing below is checked for WCAG AA contrast (bronze `ochre` is for dark grounds only).
+ * Jay Jordans design tokens — linen, olive charcoal and sage, with deep green and night-blue
+ * grounds for photographic sections. Contrast (WCAG AA): ink, graphite, muted and ochre-deep are
+ * safe for body text on paper/sand; sage is for large italic display type only (≥ 3:1);
+ * ivory, ochre and sage-light are for text on the dark grounds (forest, slate, night).
  */
 @theme {
-  --color-ink: #1c1a17;
-  --color-slate: #2e2b27;
-  --color-graphite: #4a4640;
-  --color-muted: #6b655c;
-  --color-stone: #ddd5c8;
-  --color-sand: #efe9df;
-  --color-ivory: #f6f2ea;
-  --color-paper: #faf8f3;
-  --color-ochre: #b8935e;
-  --color-ochre-deep: #7a5a2e;
-  --color-forest: #2a2f27;
-  --color-moss: #4a5244;
+  --color-ink: #303b31;
+  --color-slate: #222b25;
+  --color-graphite: #4a5446;
+  --color-muted: #5e6557;
+  --color-stone: #d9d3c4;
+  --color-sand: #ebe7dc;
+  --color-ivory: #f7f5ef;
+  --color-paper: #f2efe7;
+  --color-sage: #7a826a;
+  --color-sage-light: #bfc2a8;
+  --color-ochre: #c9c6ae;
+  --color-ochre-deep: #556052;
+  --color-forest: #1e2924;
+  --color-moss: #3a463b;
+  --color-night: #13252e;
   --color-danger: #a3332a;
   --color-success: #2f6b3f;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3.2rem, 1.4rem + 6.4vw, 8.75rem);
-  --text-display--line-height: 0.9;
-  --text-headline: clamp(2.6rem, 1.6rem + 3.9vw, 5.6rem);
-  --text-headline--line-height: 1;
-  --text-title: clamp(2rem, 1.55rem + 1.6vw, 3.1rem);
-  --text-title--line-height: 1.05;
+  --text-display: clamp(3.4rem, 1.2rem + 7.6vw, 9rem);
+  --text-display--line-height: 0.95;
+  --text-headline: clamp(2.7rem, 1.4rem + 4.6vw, 6.3rem);
+  --text-headline--line-height: 0.98;
+  --text-title: clamp(2.1rem, 1.5rem + 2vw, 3.6rem);
+  --text-title--line-height: 1.02;
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
@@ -47,15 +51,15 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-ochre);
+    background: var(--color-sage-light);
     color: var(--color-ink);
   }
-  /* Focus rings keep ≥ 3:1 against their ground: deep bronze on ivory, light bronze on dark panels. */
+  /* Focus rings keep ≥ 3:1 against their ground. */
   :focus-visible {
     outline: 2px solid var(--color-ochre-deep);
     outline-offset: 3px;
   }
-  :where(.bg-ink, .bg-forest, .bg-slate) :focus-visible {
+  :where(.bg-ink, .bg-forest, .bg-slate, .bg-night, [data-header-tone="dark"]) :focus-visible {
     outline-color: var(--color-ochre);
   }
   h1,
@@ -63,10 +67,10 @@
   h3 {
     text-wrap: balance;
   }
-  /* Cormorant reads as luxurious in its light cuts; weight utilities (font-medium…) still override. */
+  /* Display serif: regular weight, tightly tracked, as large editorial type. */
   .font-display {
-    font-weight: 300;
-    letter-spacing: -0.012em;
+    font-weight: 400;
+    letter-spacing: -0.035em;
   }
   p {
     text-wrap: pretty;
@@ -76,21 +80,19 @@
 @layer components {
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.28em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-  /* Roman chapter numeral set before an eyebrow: "II." */
+  /* Kept for the chapter numbers set before eyebrows ("02 —"). */
   .numeral {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.05rem;
-    letter-spacing: 0;
-    text-transform: none;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
   }
-  /* Square, tracked-caps buttons — the house style for every call to action. */
+  /* Square buttons for forms and booking actions. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -98,10 +100,9 @@
     gap: 0.75rem;
     min-height: 3.25rem;
     padding-inline: 2rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     transition: background-color 0.4s var(--ease-cinematic), color 0.4s var(--ease-cinematic), box-shadow 0.4s var(--ease-cinematic);
   }
   .btn-ink {
@@ -124,27 +125,43 @@
     color: var(--color-ink);
   }
   .btn-ivory:hover {
-    background: var(--color-ochre);
+    background: var(--color-sage-light);
+  }
+  /* Circular call to action ("Talk to us ↗"). */
+  .btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 45%, transparent);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 0.5s var(--ease-cinematic), color 0.5s var(--ease-cinematic);
   }
   /* Hairline rule used to divide editorial sections. */
   .rule {
     height: 1px;
-    background: color-mix(in oklab, currentColor 16%, transparent);
+    background: color-mix(in oklab, currentColor 18%, transparent);
   }
   .container-x {
     width: 100%;
     max-width: 92rem;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 3.5rem);
+    padding-inline: clamp(1rem, 5vw, 4.5rem);
   }
   .prose-jj {
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: 1rem;
+    line-height: 1.8;
     color: var(--color-graphite);
   }
   .prose-jj h2 {
     font-family: var(--font-display);
     font-weight: 400;
+    letter-spacing: -0.02em;
     font-size: 2.4rem;
     line-height: 1.1;
     color: var(--color-ink);
@@ -163,7 +180,7 @@
   }
 }
 
-/* Hero entrance: pure CSS so content paints immediately, independent of hydration. */
+/* Entrances: pure CSS so content paints immediately, independent of hydration. */
 @keyframes jj-rise {
   from { transform: translateY(108%); }
   to { transform: none; }
@@ -177,30 +194,22 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes jj-settle {
-  from { transform: scale(1.1); }
+  from { transform: scale(1.08); }
   to { transform: none; }
 }
 
 @layer utilities {
   .jj-rise {
-    animation: jj-rise 1.15s var(--ease-cinematic) both;
+    animation: jj-rise 1.2s var(--ease-cinematic) both;
   }
   .jj-lift {
     animation: jj-lift 1s var(--ease-cinematic) both;
   }
   .jj-fade-up {
-    animation: jj-fade-up 0.8s var(--ease-cinematic) both;
+    animation: jj-fade-up 0.9s var(--ease-cinematic) both;
   }
   .jj-settle {
-    animation: jj-settle 2.4s var(--ease-cinematic) both;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: jj-settle 2.6s var(--ease-cinematic) both;
   }
 }
 

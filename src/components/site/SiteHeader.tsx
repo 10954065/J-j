@@ -6,44 +6,60 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "./Wordmark";
 
-const NAV_LEFT = [
+const NAV = [
   { href: "/residence", label: "The Residence" },
   { href: "/experiences", label: "Experiences" },
   { href: "/gallery", label: "Gallery" },
-];
-const NAV_RIGHT = [
   { href: "/location", label: "Aburi" },
-  { href: "/contact", label: "Contact" },
 ];
-const MOBILE_NAV = [...NAV_LEFT, ...NAV_RIGHT, { href: "/faq", label: "Questions" }];
-const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+const MENU = [...NAV, { href: "/contact", label: "Contact" }, { href: "/faq", label: "Questions" }];
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** Routes whose first screen is photographic, so the header starts in its light-on-dark tone. */
+const DARK_TOP = new Set(["/"]);
 
-function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link href={href} aria-current={active ? "page" : undefined} className="group relative py-2 text-[0.68rem] font-semibold uppercase tracking-[0.24em]">
-      {label}
-      <span
-        className={`absolute inset-x-0 -bottom-0.5 h-px origin-center bg-current transition-transform duration-500 ease-[var(--ease-cinematic)] ${
-          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-        }`}
-      />
-    </Link>
-  );
+type Tone = "light" | "dark";
+
+/** Dispatched on window by sections that change their own tone while pinned. */
+export const HEADER_TONE_EVENT = "jj:header-tone";
+
+/**
+ * Reads the tone of whatever section sits under the header: sections on dark photographs mark
+ * themselves with data-header-tone="dark" (and may change it while pinned).
+ */
+function toneUnderHeader(header: HTMLElement | null): Tone {
+  const hit = document.elementsFromPoint(window.innerWidth / 2, 48).find((el) => !header?.contains(el));
+  return hit?.closest("[data-header-tone]")?.getAttribute("data-header-tone") === "dark" ? "dark" : "light";
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [tone, setTone] = useState<Tone>(DARK_TOP.has(pathname) ? "dark" : "light");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      // Next frame: pinned sections update their tone from the same scroll event first.
+      frame = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24);
+        setTone(toneUnderHeader(headerRef.current));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener(HEADER_TONE_EVENT, update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener(HEADER_TONE_EVENT, update);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -61,87 +77,97 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  const onDark = open || tone === "dark";
+  // Once scrolled, the bar gets a backing in its tone so it never sits bare over headlines or copy.
+  const backing = open || !scrolled ? "bg-transparent" : onDark ? "bg-ink/45 backdrop-blur-md" : "bg-paper/90 shadow-[0_1px_0_rgba(48,59,49,0.1)] backdrop-blur-md";
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-paper/95 text-ink backdrop-blur-md transition-shadow duration-500 ${
-        scrolled && !open ? "shadow-[0_1px_0_rgba(28,26,23,0.1)]" : ""
-      }`}
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-500 ${onDark ? "text-ivory" : "text-ink"} ${backing}`}
     >
-      <div className="container-x relative z-10 grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-6 md:h-24">
-        <div className="flex items-center">
-          <button
-            ref={menuButton}
-            type="button"
-            className="-ml-2 flex h-11 items-center gap-3 px-2 lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="relative block h-2.5 w-6">
-              <span className={`absolute left-0 h-px w-6 bg-current transition-all duration-300 ${open ? "top-1 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-px w-6 bg-current transition-all duration-300 ${open ? "top-1 -rotate-45" : "top-2.5"}`} />
-            </span>
-            <span aria-hidden className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.24em] sm:inline">
-              {open ? "Close" : "Menu"}
-            </span>
-          </button>
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {NAV_LEFT.map((item) => (
-              <NavLink key={item.href} {...item} active={pathname.startsWith(item.href)} />
-            ))}
-          </nav>
-        </div>
-
-        <Link href="/" onClick={() => setOpen(false)} className="justify-self-center">
+      <div className="container-x relative z-10 grid h-20 grid-cols-[1fr_auto] items-center gap-6 md:h-24 lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" onClick={() => setOpen(false)} className="justify-self-start">
           <Wordmark />
           <span className="sr-only"> Apartments — home</span>
         </Link>
 
-        <div className="flex items-center justify-end gap-9">
-          <nav aria-label="More" className="hidden items-center gap-9 lg:flex">
-            {NAV_RIGHT.map((item) => (
-              <NavLink key={item.href} {...item} active={pathname.startsWith(item.href)} />
-            ))}
-          </nav>
-          <Link href="/reserve" className="btn btn-line hidden min-h-11 px-5 sm:inline-flex">
+        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          {NAV.map((item) => {
+            const active = pathname.startsWith(item.href);
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className="group relative py-2 text-[0.8125rem] tracking-[0.02em]">
+                {item.label}
+                <span className={`absolute inset-x-0 bottom-0 h-px origin-left bg-current transition-transform duration-500 ease-[var(--ease-cinematic)] ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center justify-end gap-8">
+          <Link href="/reserve" className="hidden border-b border-current/40 pb-1 text-[0.8125rem] tracking-[0.02em] transition-colors hover:border-current sm:inline-block">
             Reserve
           </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            className="-mr-1 flex h-11 items-center gap-3 px-1"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden className="text-[0.8125rem] tracking-[0.02em]">
+              {open ? "Close" : "Menu"}
+            </span>
+            <span aria-hidden className="relative block h-2.5 w-7">
+              <span className={`absolute right-0 h-px bg-current transition-all duration-300 ${open ? "top-1 w-7 rotate-45" : "top-0 w-7"}`} />
+              <span className={`absolute right-0 h-px bg-current transition-all duration-300 ${open ? "top-1 w-7 -rotate-45" : "top-2.5 w-5"}`} />
+            </span>
+          </button>
         </div>
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 flex flex-col bg-paper text-ink lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
+            id="site-menu"
+            className="fixed inset-0 flex flex-col overflow-y-auto bg-forest text-ivory"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.7, ease: EASE }}
           >
-            <nav aria-label="Mobile" className="container-x mt-28 flex flex-1 flex-col">
-              {MOBILE_NAV.map((item, i) => (
-                <motion.div
-                  key={item.href}
-                  className="border-b border-ink/10"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.05, duration: 0.6, ease: EASE }}
-                >
-                  <Link href={item.href} onClick={() => setOpen(false)} className="flex items-baseline gap-5 py-4">
-                    <span aria-hidden className="numeral w-8 text-muted">
-                      {NUMERALS[i]}.
-                    </span>
-                    <span className="font-display text-[2.4rem] leading-none">{item.label}</span>
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-            <div className="container-x pb-10">
-              <Link href="/reserve" onClick={() => setOpen(false)} className="btn btn-ink w-full">
-                Reserve your stay
-              </Link>
+            <div className="container-x mt-28 grid flex-1 gap-14 pb-12 md:mt-36 md:grid-cols-12">
+              <nav aria-label="Mobile" className="md:col-span-8">
+                <ol>
+                  {MENU.map((item, i) => (
+                    <motion.li
+                      key={item.href}
+                      className="border-b border-ivory/12"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }}
+                    >
+                      <Link href={item.href} onClick={() => setOpen(false)} className="group flex items-baseline gap-6 py-4 md:py-5">
+                        <span aria-hidden className="numeral text-ivory/55">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-display text-[clamp(2.4rem,1.6rem+3vw,4.6rem)] leading-none transition-colors group-hover:text-sage-light">{item.label}</span>
+                      </Link>
+                    </motion.li>
+                  ))}
+                </ol>
+              </nav>
+              <div className="flex flex-col justify-end gap-8 md:col-span-3 md:col-start-10">
+                <p className="font-display text-2xl italic leading-snug text-sage-light">A private house in the hills above Accra.</p>
+                <Link href="/reserve" onClick={() => setOpen(false)} className="btn btn-ivory">
+                  Reserve your stay
+                </Link>
+                <Link href="/booking/lookup" onClick={() => setOpen(false)} className="text-[0.8125rem] text-ivory/75 underline-offset-4 hover:underline">
+                  Find my booking
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}

@@ -30,6 +30,8 @@ export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props
   const dark = tone === "dark";
   const field = `w-full bg-transparent text-[0.95rem] outline-none ${dark ? "[color-scheme:dark]" : "[color-scheme:light]"}`;
   const cell = `flex min-w-0 flex-1 flex-col gap-1 px-5 py-3.5 ${dark ? "border-ivory/15" : "border-ink/10"}`;
+  // Small uppercase labels need full 4.5:1 contrast, so they use a solid muted tone rather than opacity.
+  const label = `eyebrow ${dark ? "text-ivory/75" : "text-muted"}`;
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -54,15 +56,15 @@ export function StayPlanner({ maxGuests, tone = "dark", compact = false }: Props
       }`}
     >
       <label htmlFor={`${id}-in`} className={`${cell} border-b md:border-b-0 md:border-r`}>
-        <span className="eyebrow opacity-70">Arrive</span>
+        <span className={label}>Arrive</span>
         <input id={`${id}-in`} type="date" min={today?.min} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className={field} />
       </label>
       <label htmlFor={`${id}-out`} className={`${cell} border-b md:border-b-0 md:border-r`}>
-        <span className="eyebrow opacity-70">Depart</span>
+        <span className={label}>Depart</span>
         <input id={`${id}-out`} type="date" min={checkIn || today?.minOut} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className={field} />
       </label>
       <label htmlFor={`${id}-guests`} className={`${cell} ${compact ? "" : "md:max-w-48"}`}>
-        <span className="eyebrow opacity-70">Guests</span>
+        <span className={label}>Guests</span>
         <select id={`${id}-guests`} value={guests} onChange={(e) => setGuests(Number(e.target.value))} className={`${field} appearance-none`}>
           {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n} className="text-ink">
